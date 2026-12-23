@@ -1,10 +1,51 @@
-export ZSH="$HOME/.oh-my-zsh"
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=50000
+SAVEHIST=10000
+setopt extended_history hist_expire_dups_first hist_ignore_dups hist_ignore_space hist_verify share_history
 
-ZSH_THEME="blinks"
+setopt always_to_end auto_cd auto_pushd complete_in_word interactive_comments long_list_jobs no_flow_control pushd_ignore_dups pushd_minus
 
-plugins=(git)
+ZSH_CACHE_DIR="$HOME/.cache/zsh"
+mkdir -p "$ZSH_CACHE_DIR"
+zmodload zsh/complist
+autoload -Uz compinit && compinit -d "$ZSH_CACHE_DIR/zcompdump"
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}' 'r:|=*' 'l:|=* r:|=*'
+zstyle ':completion:*' list-colors ''
+zstyle ':completion:*' special-dirs true
+zstyle ':completion:*' use-cache yes
+zstyle ':completion:*' cache-path "$ZSH_CACHE_DIR"
 
-source $ZSH/oh-my-zsh.sh
+bindkey -e
+autoload -Uz up-line-or-beginning-search down-line-or-beginning-search edit-command-line
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+zle -N edit-command-line
+bindkey '^[[A' up-line-or-beginning-search
+bindkey '^[OA' up-line-or-beginning-search
+bindkey '^[[B' down-line-or-beginning-search
+bindkey '^[OB' down-line-or-beginning-search
+bindkey '^[[H' beginning-of-line
+bindkey '^[OH' beginning-of-line
+bindkey '^[[1~' beginning-of-line
+bindkey '^[[F' end-of-line
+bindkey '^[OF' end-of-line
+bindkey '^[[4~' end-of-line
+bindkey '^[[3~' delete-char
+bindkey '^[[1;5C' forward-word
+bindkey '^[[1;5D' backward-word
+bindkey '^[[Z' reverse-menu-complete
+bindkey '^X^E' edit-command-line
+
+export CLICOLOR=1
+export LSCOLORS="Gxfxcxdxbxegedabagacad"
+alias ls='ls -G'
+alias grep='grep --color=auto --exclude-dir={.bzr,CVS,.git,.hg,.svn,.idea,.tox}'
+alias diff='diff --color'
+alias l='ls -lah'
+alias la='ls -lAh'
+alias ll='ls -lh'
+alias -- -='cd -'
 
 alias chrome='open -a "Google Chrome"'
 
@@ -44,3 +85,7 @@ load-nvmrc() {
 
 add-zsh-hook chpwd load-nvmrc
 load-nvmrc
+
+if command -v starship >/dev/null; then
+  eval "$(starship init zsh)"
+fi
