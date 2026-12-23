@@ -1,46 +1,39 @@
 # dotfiles - my dotfiles
 
-Setting up a new Mac, firstly I need:
+Shell, git, tmux, vim, Zed, GitHub CLI and Ghostty settings for my Mac.
 
-- [GPG Suite](https://gpgtools.org)
-- [iTerm2](https://iterm2.com)
-- [pkgsrc](https://pkgsrc.joyent.com/install-on-osx/)
+## New Mac
 
-## Tmux
+1. Install [Homebrew](https://brew.sh).
+2. Clone this repo and run:
 
-```
-$ sudo pkgin in tmux
-```
+   ```
+   $ ./configure all
+   ```
 
-Once tmux is present, I switch to full screen terminal and selectively run functions in `./configure`.
+   This installs [oh-my-zsh](https://ohmyz.sh), links the settings into place and clones [Vundle](https://github.com/VundleVim/Vundle.vim). Run `./configure link`, `./configure install_oh_my_zsh` or `./configure vundle` to do one step only.
 
-## SSH
+3. In Vim, run `:PluginInstall`.
+4. Create `~/.gitconfig.local` with the git identity for this Mac:
 
-- [Generating a new SSH key and adding it to the ssh-agent](https://help.github.com/en/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)
+   ```
+   [user]
+     name = Your Name
+     email = you@example.com
+   ```
 
-## GitHub
+## Links
 
-- [Adding a new SSH key to your GitHub account](https://help.github.com/en/articles/adding-a-new-ssh-key-to-your-github-account)
+| Repo | Linked to |
+|---|---|
+| `zshrc` | `~/.zshrc` |
+| `zprofile` | `~/.zprofile` |
+| `gitconfig` | `~/.gitconfig` |
+| `gitignore_global` | `~/.gitignore_global` |
+| `tmux.conf` | `~/.tmux.conf` |
+| `vimrc` | `~/.vimrc` |
+| `config/zed/settings.json` | `~/.config/zed/settings.json` |
+| `config/gh/config.yml` | `~/.config/gh/config.yml` |
+| `config/ghostty/config` | `~/.config/ghostty/config` |
 
-## Vim
-
-Try [Neovim](https://neovim.io).
-
-## Colors
-
-The [Cognac](https://github.com/ArtSabintsev/Cognac) themes.
-
-Solarized for Xcode
-
-- [Dark](https://github.com/ArtSabintsev/Solarized-Dark-for-Xcode.git)
-- [Light](https://github.com/nelsyeung/Solarized-Light-for-Xcode.git)
-
-## Version Managers
-
-- [Kerl](https://github.com/kerl/kerl)
-- [Kiex](https://github.com/taylor/kiex)
-- [Nvm](https://github.com/creationix/nvm)
-
-## Terminal?
-
-🆕 to this terminal geekery? Read this [write-up](https://lucasfcosta.com/2019/02/10/terminal-guide-2019.html).
+An existing file is moved to `<name>.backup` before it's linked. If that backup already exists, the file is left alone.
