@@ -1,4 +1,4 @@
-ZSH=$HOME/.oh-my-zsh
+export ZSH="$HOME/.oh-my-zsh"
 
 ZSH_THEME="blinks"
 
@@ -6,30 +6,41 @@ plugins=(git)
 
 source $ZSH/oh-my-zsh.sh
 
-DISABLE_AUTO_TITLE=true
-autoload -U promptinit && promptinit
-ulimit -n 4096
+alias chrome='open -a "Google Chrome"'
 
-PATH=/usr/bin
-PATH=$PATH:/usr/local/bin
-PATH=$PATH:/bin
-PATH=$PATH:/opt/pkg/bin
-PATH=$PATH:/usr/sbin
-PATH=$PATH:/usr/local/sbin
-PATH=$PATH:/sbin
-PATH=$PATH:/opt/pkg/sbin
-
-GEM_HOME=$HOME/.gem
-
-PATH=$PATH:$HOME/.npm-global/bin
-PATH=$PATH:$GEM_HOME/ruby/2.3.0/bin
-
-test -s "$HOME/.fastlane/bin" && source "$HOME/.fastlane/bin"
-test -s "$HOME/.kiex/scripts/kiex" && source "$HOME/.kiex/scripts/kiex"
+if [ -d "/opt/homebrew/opt/ruby/bin" ]; then
+  export PATH=/opt/homebrew/opt/ruby/bin:$PATH
+  export PATH=`gem environment gemdir`/bin:$PATH
+fi
 
 export NVM_DIR="$HOME/.nvm"
-alias install_nvm="[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh""
-alias install_nvm_bash_completion="[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion""
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
 
-export PATH
-export GEM_HOME
+export ANDROID_HOME="$HOME/Library/Android/sdk"
+export PATH="$PATH:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools"
+export JAVA_HOME=/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home
+
+autoload -U add-zsh-hook
+
+load-nvmrc() {
+  local nvmrc_path
+  nvmrc_path="$(nvm_find_nvmrc)"
+
+  if [ -n "$nvmrc_path" ]; then
+    local nvmrc_node_version
+    nvmrc_node_version=$(nvm version "$(cat "${nvmrc_path}")")
+
+    if [ "$nvmrc_node_version" = "N/A" ]; then
+      nvm install
+    elif [ "$nvmrc_node_version" != "$(nvm version)" ]; then
+      nvm use
+    fi
+  elif [ -n "$(PWD=$OLDPWD nvm_find_nvmrc)" ] && [ "$(nvm version)" != "$(nvm version default)" ]; then
+    echo "Reverting to nvm default version"
+    nvm use default
+  fi
+}
+
+add-zsh-hook chpwd load-nvmrc
+load-nvmrc

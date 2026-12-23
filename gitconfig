@@ -1,19 +1,33 @@
-[user]
-    name = Michael Nisi
-    email = michael.nisi@gmail.com
+[include]
+  path = ~/.gitconfig.local
 [github]
-    user = michaelnisi
+  user = michaelnisi
 [core]
-	excludesfile = ~/.gitignore_global
-    editor = /usr/bin/vim
+  excludesfile = ~/.gitignore_global
+  editor = /usr/bin/vim
 [grep]
-    extendRegexp = true
-    lineNumber = true
+  extendRegexp = true
+  lineNumber = true
 [color]
-    ui = true
+  ui = true
 [push]
-    default = simple
+  default = simple
 [credential]
-	helper = osxkeychain
-[commit]
-	gpgsign = true
+  helper = osxkeychain
+[pull]
+  rebase = false
+[filter "lfs"]
+  process = git-lfs filter-process
+  required = true
+  clean = git-lfs clean -- %f
+  smudge = git-lfs smudge -- %f
+[credential "https://github.com"]
+  helper =
+  helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+  helper =
+  helper = !/opt/homebrew/bin/gh auth git-credential
+[url "git@github-apploft.com:apploft/"]
+  insteadOf = git@github.com:apploft/
+[url "git@github-michaelnisi.com:michaelnisi/"]
+  insteadOf = git@github.com:michaelnisi/
