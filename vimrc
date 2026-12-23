@@ -8,10 +8,7 @@ Plugin 'VundleVim/Vundle.vim'
 Plugin 'altercation/vim-colors-solarized.git'
 Plugin 'apple/swift', {'rtp': 'utils/vim/', 'name': 'Swift-Syntax'}
 Plugin 'benmills/vimux.git'
-Plugin 'elixir-lang/vim-elixir'
 Plugin 'kien/ctrlp.vim.git'
-Plugin 'rust-lang/rust.vim'
-Plugin 'fgsch/vim-varnish'
 call vundle#end()
 filetype plugin indent on
 
@@ -82,28 +79,19 @@ if has("autocmd")
   filetype on
 
   " Filetypes
-  au BufRead,BufNewFile *.app set ft=erlang
-  au BufRead,BufNewFile *.app.src set ft=erlang
   au BufRead,BufNewFile *.atom set ft=xml
-  au BufRead,BufNewFile *.conf set ft=nginx
   au BufRead,BufNewFile *.json set ft=javascript
-  au BufRead,BufNewFile *.ll set ft=llvm
   au BufRead,BufNewFile *.mm set ft=objc
   au BufRead,BufNewFile *.podspec set ft=ruby
-  au BufRead,BufNewFile *.rs set ft=rust
   au BufRead,BufNewFile *.rss set ft=xml
   au BufRead,BufNewFile *.scss set ft=css
   au BufRead,BufNewFile *.swift set ft=swift
-  au BufRead,BufNewFile *.t set ft=erlang
-  au BufRead,BufNewFile *.td set ft=tablegen
   au BufRead,BufNewFile Podfile set ft=ruby
   au BufRead,BufNewFile Rakefile set ft=ruby
-  au BufRead,BufNewFile rebar.config set ft=erlang
 
   " Specific tabs and spaces
   autocmd FileType make setlocal ts=2 sts=2 sw=2 noexpandtab
   autocmd FileType markdown setlocal ts=4 sts=4 sw=4 expandtab
-  autocmd FileType rust setlocal ts=2 sts=2 sw=2 expandtab
 
   " Strip trailing whitespace
   autocmd BufWritePre * :call <SID>StripTrailingWhitespaces()
