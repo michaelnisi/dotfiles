@@ -19,6 +19,7 @@ LINKS=(
   "config/zed/settings.json:.config/zed/settings.json"
   "config/gh/config.yml:.config/gh/config.yml"
   "config/ghostty/config:.config/ghostty/config"
+  "config/starship.toml:.config/starship.toml"
 )
 
 link_file() {
@@ -52,8 +53,8 @@ link() {
   done
 }
 
-install_oh_my_zsh() {
-  sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended --keep-zshrc
+install_starship() {
+  brew install starship
 }
 
 vundle() {
@@ -61,13 +62,13 @@ vundle() {
 }
 
 all() {
-  install_oh_my_zsh
+  install_starship
   link
   vundle
 }
 
 if [[ $# -eq 0 ]]; then
-  echo "usage: $0 all | link | install_oh_my_zsh | vundle"
+  echo "usage: $0 all | link | install_starship | vundle"
   exit 1
 fi
 
