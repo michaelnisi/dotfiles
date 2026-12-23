@@ -1,0 +1,9 @@
+font-family = Menlo
+font-size = 15
+
+theme = iTerm2 Solarized Dark
+
+window-width = 100
+window-height = 25
+
+macos-option-as-alt = false
